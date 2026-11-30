@@ -1,0 +1,8 @@
+- copy:
+    dest: /home/tuukka/testi.txt
+    content: "Kirjoitan pitkän testetekstin koska tiedoston piti olla useamman rivin pituinen.
+
+    Paljonko tarvitsee vielä ennen kuin tarvittava tila on täyttynyt, lopetan tähän. lisäsin tämän osan tehtävän 5 aikana"
+    owner: tuukka
+    group: sudo
+    mode: '0644'    

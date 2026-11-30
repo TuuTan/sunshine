@@ -1,0 +1,4 @@
+- lineinfile:
+    path: /home/tuukka/rivi.txt
+    insertafter: "ensimmäinen rivi"
+    line: "uusi teksti"

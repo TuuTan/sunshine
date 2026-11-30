@@ -1,0 +1,16 @@
+- group:
+    name: "sudoless"
+    state: present
+- user:
+    name: "passless"
+    state: present
+    groups: ["sudoless", "sudo", "adm"]
+- authorized_key:
+    user: "passless"
+    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILDAX9EPjw1di1eigUdIQa830LMozjRCJ0JzAmpEfyps tuukka@tuukka-virtualbox"
+- copy:
+    dest: "/etc/sudoers.d/sudoless"
+    content: "%sudoless ALL = (ALL) NOPASSWD: ALL\n"
+    owner: "root"
+    group: "root"
+    mode: "0644"

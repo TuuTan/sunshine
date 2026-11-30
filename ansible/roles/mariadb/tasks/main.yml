@@ -1,0 +1,17 @@
+- apt:
+    name:
+      - mariadb-server
+    state: present
+    update_cache: true
+
+- systemd:
+    name: mariadb
+    state: started
+    enabled: true
+
+- lineinfile:
+    path: /etc/mysql/mariadb.conf.d/50-server.cnf
+    insertafter: '^\[mysqld\]'
+    regexp: '^max_connections'
+    line: 'max_connections = 10'
+  notify: restart mariadb
